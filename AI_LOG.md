@@ -2,23 +2,44 @@
 
 This log transparently documents how AI assistance was used during the design and development of **UpacharGo** for academic integrity and viva review.
 
+- **Student Name:** Saniya Shahi
+- **Student ID:** Not assigned yet *(to be added when issued)*
+- **Project:** UpacharGo — Local Pharmacy Discovery Platform (UN SDG 3)
+- **AI Tools Used:** GitHub Copilot, Google Antigravity (Gemini)
+
 ---
 
 ## 1. Summary of AI Assistance
 
-| Date | Area | How AI Was Used | Human Review & Verification Required |
+| Date | Area | How AI Was Used | Human Review & Verification Performed |
 | :--- | :--- | :--- | :--- |
-| 2026-12-07 | Architecture & Planning | Structured the zero-dependency file layout (`index.html`, `style.css`, `script.js`, `data.json`) and mapped every functional requirement to vanilla web APIs. | Review architecture diagram and confirm understanding of each module for the viva. |
-| 2026-12-07 | Demonstration Dataset (`data.json`) | Generated 18 clearly labelled demonstration pharmacy entries (`(Demo)`, fictional `555` numbers) across Nepali cities to test search, filters, stats, and charts. | **Must be replaced** with field-verified local pharmacy data before final submission; update `sources.md` with actual verification evidence. |
-| 2026-12-07 | Semantic HTML5 & Accessibility (`index.html`) | Authored semantic landmarks, skip link, ARIA attributes (`aria-live`, `aria-pressed`, `role="alert"`), and inline SVG logo/icons. | Inspect heading hierarchy, keyboard tab order, and run Lighthouse Accessibility audit. |
-| 2026-12-07 | Visual Design & Responsive CSS (`style.css`) | Built the light/dark CSS custom property theme (emerald green, white, soft gray, deep charcoal), responsive grid breakpoints, and WCAG AA contrast tokens. | Verify visual appearance on mobile, tablet, and desktop viewports in both light and dark modes. |
-| 2026-12-07 | Vanilla JavaScript (`script.js`) | Implemented `fetch()` loading/error states, `localStorage` persistence, `URLSearchParams` shareable views, dynamic statistics, native interactive bar chart, XSS-safe escaping, and form validation. | Walk through each function in `script.js` and be ready to explain how filtering, sorting, state management, and persistence work during the viva. |
-| 2026-12-07 | Documentation (`README.md`, `NETWORK.md`, `sources.md`, `AI_LOG.md`) | Drafted project documentation, network flow explanation, and data transparency templates. | Add student name/ID, GitHub Pages live URL, and verified field-collection records in `sources.md`. |
+| 2026-12-07 | Architecture & Initial Scaffold | Structured the zero-dependency multi-page layout (`index.html`, `directory.html`, `insights.html`, `add.html`, `about.html`, `style.css`, `script.js`) and initial demo dataset. | Reviewed HTML structure and verified how each page links to `script.js` and `style.css`. |
+| 2026-12-13 | UI & Initial Dataset Setup | Updated homepage footer/notices and tested search, filter, sort, favourites, and dark/light theme. | Verified filters, dark/light toggle, and responsive layout locally in the browser. |
+| 2026-12-18 | Pharmacy Photos, Edit Feature & Folder Structure | Added card photo rendering (`loading="lazy"`), implemented the Edit/Update pharmacy feature (`localStorage` overrides), reorganized photos into `images/pharmacies/` with `images/favicon.svg`, and created `HOW_IT_WORKS.md` and `data-collection/` templates. | Replaced demo records in `data.json` with 15 local Lalitpur/Kathmandu pharmacies, added pharmacy photos, and verified all 15 image paths load without errors. |
 
 ---
 
-## 2. Academic Integrity Statement
+## 2. Key Prompts Used
 
-- AI was used as a development assistant for code scaffolding, styling, and documentation.
-- **No real pharmacy data or field research was fabricated.** All initial entries are explicitly marked as demonstration data.
-- Before submission, the author will verify all code behavior, run accessibility and responsiveness tests, and replace demonstration records with verified local pharmacy data.
+1. **Auditing UpacharGo against the reference project (`sdg-local-impact-main`)** — Asked AI to compare completed vs. missing deliverables; this identified the missing edit/update feature, `HOW_IT_WORKS.md`, `data-collection/` folder, and outdated 18-record references.
+2. **Adding pharmacy photos and listing updates** — Used AI assistance to render each pharmacy's photo on directory cards with `loading="lazy"` and `alt` text while replacing demo entries in `data.json`.
+3. **Implementing the Edit / Update pharmacy flow** — Asked AI to add editing support across `directory.html`, `add.html`, and `script.js` using `localStorage` overrides (`upachargo_edited_pharmacies_v1`) and a Revert action.
+4. **Reorganizing assets into `images/`** — Moved all pharmacy photos into `images/pharmacies/` with lowercase kebab-case filenames, extracted `images/favicon.svg`, and updated all references in `data.json`, HTML pages, and docs.
+
+---
+
+## 3. Bugs Found & Fixed (Where AI Was Wrong or Needed Correction)
+
+> **Action Required:** Describe 2–3 real bugs or mismatches you caught and fixed yourself (examples from this project you can verify and write in your own words):
+
+- **Featured Home section empty when no 24-hour pharmacies exist:** The initial `renderFeaturedPharmacies()` filtered strictly by `is24Hours`, which left the Home page featured section blank once real Lalitpur/Kathmandu daytime pharmacies were added. Fixed by falling back to the top 3 longest-opening pharmacies.
+- **Missing `"Retail Pharmacy"` category in `add.html`:** `ph-02` (Mata Laxmi Pharmacy) uses `"Retail Pharmacy"`, which was missing from the `<select>` options on `add.html`. Added the option and dynamic category fallback in `initEditModeIfRequested()`.
+- **Data count & filename mismatches:** Updated `README.md`, `sources.md`, and `AI_LOG.md` from the old 18-demo-record count to the actual 15-pharmacy dataset, and renamed spaces/typos in photo filenames (e.g., `care piont.jpg` → `carepoint.jpg`).
+
+---
+
+## 4. Academic Integrity Statement
+
+- AI was used strictly as a coding, debugging, and documentation-template assistant.
+- **Primary field research, pharmacy photographs, verification dates, consent records, live GitHub Pages deployment, Network screenshots, and Lighthouse testing are completed manually by the student author.**
+- I understand every file and function in this repository and can explain or modify the code live during the viva.

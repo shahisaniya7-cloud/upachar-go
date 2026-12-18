@@ -18,8 +18,12 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "+977-9849266494",
-      "services": ["Lab Sample Collection", "Blood Pressure Check", "Prescription Refill"],
-      "image": "pharmacy photo/patan dhoka.webp",
+      "services": [
+        "Lab Sample Collection",
+        "Blood Pressure Check",
+        "Prescription Refill"
+      ],
+      "image": "images/pharmacies/patan-dhoka.webp",
       "isDemo": false
     },
     {
@@ -33,8 +37,12 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "+977-9877319202",
-      "services": ["OTC Medicines", "Prescription Refill", "Pharmacist Consultation"],
-      "image": "pharmacy photo/mata laxmi.webp",
+      "services": [
+        "OTC Medicines",
+        "Prescription Refill",
+        "Pharmacist Consultation"
+      ],
+      "image": "images/pharmacies/mata-laxmi.webp",
       "isDemo": false
     },
     {
@@ -48,8 +56,12 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "+977-9841504086",
-      "services": ["Prescription Refill", "OTC Medicines", "First Aid Supplies"],
-      "image": "pharmacy photo/spark.webp",
+      "services": [
+        "Prescription Refill",
+        "OTC Medicines",
+        "First Aid Supplies"
+      ],
+      "image": "images/pharmacies/spark.webp",
       "isDemo": false
     },
     {
@@ -63,8 +75,12 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "+977-9803031816",
-      "services": ["Blood Pressure Check", "Prescription Refill", "Mother & Baby Care"],
-      "image": "pharmacy photo/sunila Pharmacy.webp",
+      "services": [
+        "Blood Pressure Check",
+        "Prescription Refill",
+        "Mother & Baby Care"
+      ],
+      "image": "images/pharmacies/sunila-pharmacy.webp",
       "isDemo": false
     },
     {
@@ -78,8 +94,12 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "+977-9740231288",
-      "services": ["Lab Sample Collection", "OTC Medicines", "First Aid Supplies"],
-      "image": "pharmacy photo/pi care pharmacy.webp",
+      "services": [
+        "Lab Sample Collection",
+        "OTC Medicines",
+        "First Aid Supplies"
+      ],
+      "image": "images/pharmacies/pi-care-pharmacy.webp",
       "isDemo": false
     },
     {
@@ -93,8 +113,12 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "01-5533838",
-      "services": ["Lab Sample Collection", "Blood Pressure Check", "OTC Medicines"],
-      "image": "pharmacy photo/nava ratna.webp",
+      "services": [
+        "Lab Sample Collection",
+        "Blood Pressure Check",
+        "OTC Medicines"
+      ],
+      "image": "images/pharmacies/nav-ratna.webp",
       "isDemo": false
     },
     {
@@ -107,9 +131,13 @@
       "openingDurationHours": 15,
       "openSaturday": true,
       "is24Hours": false,
-      "contact": "+977-976889453",
-      "services": ["Lab Sample Collection", "Blood Glucose Screening", "Blood Pressure Check"],
-      "image": "pharmacy photo/gautam.webp",
+      "contact": "+977-985-1176445",
+      "services": [
+        "Lab Sample Collection",
+        "Blood Glucose Screening",
+        "Blood Pressure Check"
+      ],
+      "image": "images/pharmacies/gautam.webp",
       "isDemo": false
     },
     {
@@ -123,8 +151,12 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "+977-9851275553",
-      "services": ["Prescription Refill", "Home Delivery", "Personal Care Products"],
-      "image": "pharmacy photo/med express.webp",
+      "services": [
+        "Prescription Refill",
+        "Home Delivery",
+        "Personal Care Products"
+      ],
+      "image": "images/pharmacies/med-express.webp",
       "isDemo": false
     },
     {
@@ -138,8 +170,12 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "+977-9808912434",
-      "services": ["Prescription Refill", "Blood Pressure Check", "First Aid Supplies"],
-      "image": "pharmacy photo/care piont.jpg",
+      "services": [
+        "Prescription Refill",
+        "Blood Pressure Check",
+        "First Aid Supplies"
+      ],
+      "image": "images/pharmacies/carepoint.jpg",
       "isDemo": false
     },
     {
@@ -152,9 +188,13 @@
       "openingDurationHours": 13,
       "openSaturday": true,
       "is24Hours": false,
-      "contact": "+977-9841245566",
-      "services": ["OTC Medicines", "Prescription Refill", "Cold & Flu Remedies"],
-      "image": "pharmacy photo/wasa pasa.jpg",
+      "contact": "01-5533747",
+      "services": [
+        "OTC Medicines",
+        "Prescription Refill",
+        "Cold & Flu Remedies"
+      ],
+      "image": "images/pharmacies/wasa-pasa.jpg",
       "isDemo": false
     },
     {
@@ -168,13 +208,17 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "01-5446265",
-      "services": ["Prescription Refill", "Mother & Baby Care", "OTC Medicines"],
-      "image": "pharmacy photo/Asha.webp",
+      "services": [
+        "Prescription Refill",
+        "Mother & Baby Care",
+        "OTC Medicines"
+      ],
+      "image": "images/pharmacies/asha.webp",
       "isDemo": false
     },
     {
       "id": "ph-12",
-      "name": "Lasakusha Medical Halla",
+      "name": "Lasakusha Medical Hall",
       "location": "Chakupat",
       "city": "Lalitpur",
       "category": "Community Pharmacy",
@@ -182,9 +226,13 @@
       "openingDurationHours": 13,
       "openSaturday": true,
       "is24Hours": false,
-      "contact": "+977-9841245566",
-      "services": ["Prescription Refill", "First Aid Supplies", "Personal Care Products"],
-      "image": "pharmacy photo/lasakusha.webp",
+      "contact": "+977-980-3260818",
+      "services": [
+        "Prescription Refill",
+        "First Aid Supplies",
+        "Personal Care Products"
+      ],
+      "image": "images/pharmacies/lasakusha.webp",
       "isDemo": false
     },
     {
@@ -198,14 +246,18 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "01-5453492",
-      "services": ["Prescription Refill", "Generic Medicines", "Pharmacist Consultation"],
-      "image": "pharmacy photo/jeevan.webp",
+      "services": [
+        "Prescription Refill",
+        "Generic Medicines",
+        "Pharmacist Consultation"
+      ],
+      "image": "images/pharmacies/jeevan.webp",
       "isDemo": false
     },
     {
       "id": "ph-14",
       "name": "Shanti Pharma",
-      "location": "Lagakhel",
+      "location": "Lagankhel",
       "city": "Lalitpur",
       "category": "Hospital Pharmacy",
       "openingHours": "07:00 AM - 09:00 PM",
@@ -213,8 +265,12 @@
       "openSaturday": true,
       "is24Hours": false,
       "contact": "+977-9854932762",
-      "services": ["Prescription Refill", "OTC Medicines", "Blood Pressure Check"],
-      "image": "pharmacy photo/shanti.webp",
+      "services": [
+        "Prescription Refill",
+        "OTC Medicines",
+        "Blood Pressure Check"
+      ],
+      "image": "images/pharmacies/shanti.webp",
       "isDemo": false
     },
     {
@@ -227,9 +283,13 @@
       "openingDurationHours": 15,
       "openSaturday": true,
       "is24Hours": false,
-      "contact": "+977-9841245566",
-      "services": ["Prescription Refill", "Medical Supplies", "Specialist Medicines"],
-      "image": "pharmacy photo/norvic.webp",
+      "contact": "+977-970-0941757",
+      "services": [
+        "Prescription Refill",
+        "Medical Supplies",
+        "Specialist Medicines"
+      ],
+      "image": "images/pharmacies/norvic.webp",
       "isDemo": false
     }
   ]

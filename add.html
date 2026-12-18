@@ -6,7 +6,7 @@
   <meta name="description" content="Add a local pharmacy to UpacharGo — saved locally in your browser." />
   <meta name="theme-color" content="#059669" />
   <title>Add Pharmacy — UpacharGo</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23059669' d='M16 2C9.925 2 5 6.925 5 13c0 7.75 11 17 11 17s11-9.25 11-17c0-6.075-4.925-11-11-11z'/%3E%3Cpath fill='%23ffffff' d='M14.2 8.5h3.6v3.2H21v3.6h-3.2v3.2h-3.6v-3.2H11v-3.6h3.2z'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-page="add">
@@ -102,7 +102,7 @@
       <div class="container container-narrow">
         <div class="section-header-stack">
           <h1 id="add-heading" class="page-title">Add Pharmacy</h1>
-          <p class="section-subtitle">Saved locally in your browser via <code>localStorage</code>.</p>
+          <p id="add-subtitle" class="section-subtitle">Saved locally in your browser via <code>localStorage</code>.</p>
         </div>
 
         <!-- Inline Success Banner (hidden until submitted) -->
@@ -134,6 +134,7 @@
                 <option value="">Select category</option>
                 <option value="24-Hour Pharmacy">24-Hour Pharmacy</option>
                 <option value="Community Pharmacy">Community Pharmacy</option>
+                <option value="Retail Pharmacy">Retail Pharmacy</option>
                 <option value="Hospital Pharmacy">Hospital Pharmacy</option>
                 <option value="Diagnostic & Pharmacy">Diagnostic &amp; Pharmacy</option>
                 <option value="Ayurvedic & Herbal">Ayurvedic &amp; Herbal</option>
@@ -242,8 +243,9 @@
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Save Pharmacy</button>
+            <button type="submit" id="add-submit-btn" class="btn btn-primary">Save Pharmacy</button>
             <button type="reset" class="btn btn-ghost" id="add-reset-btn">Clear</button>
+            <a href="directory.html" id="cancel-edit-btn" class="btn btn-ghost hidden">Cancel Edit</a>
           </div>
         </form>
       </div>

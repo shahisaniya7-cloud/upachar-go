@@ -760,7 +760,8 @@ code {
   color: var(--accent-text);
 }
 
-.badge-custom {
+.badge-custom,
+.badge-edited {
   background-color: var(--accent-soft);
   color: var(--accent-text);
 }
@@ -867,8 +868,44 @@ code {
 .card-footer-actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
   padding-top: 0.5rem;
+  margin-top: 0.6rem;
   border-top: 1px dashed var(--border-subtle);
+}
+
+.edit-pharmacy-btn {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-text);
+  background-color: transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.22rem 0.5rem;
+  border-radius: 5px;
+  transition: background-color 0.15s ease;
+}
+
+.edit-pharmacy-btn:hover {
+  background-color: var(--accent-soft);
+}
+
+.reset-edit-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.22rem 0.45rem;
+  border-radius: 5px;
+}
+
+.reset-edit-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
 }
 
 .delete-custom-btn {

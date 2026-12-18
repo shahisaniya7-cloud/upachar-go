@@ -21,7 +21,7 @@ UpacharGo is a clean, lightweight, responsive static web application that helps 
 - **Automatic Summary Statistics:** Dynamically calculates total pharmacies, unique cities, average daily opening duration, 24-hour count/percentage, and Saturday availability.
 - **Interactive Pharmacy Insights:** Native HTML/CSS/JS bar chart comparing coverage by city, category, and average opening hours per city—clicking any bar filters the directory.
 - **Favourites Persistence:** Bookmark pharmacies with `localStorage` persistence and a live navbar counter.
-- **Add Pharmacy Form:** Validated client-side form that calculates opening duration, persists new entries in `localStorage`, and immediately updates stats, directory, and charts.
+- **Add & Update Pharmacy Form:** Validated client-side form that calculates opening duration, lets users add new pharmacies or edit existing ones (`add.html?edit=<id>`), persists changes in `localStorage`, and immediately updates stats, directory, and charts.
 
 ---
 
@@ -39,19 +39,23 @@ No frameworks, no external libraries, no backend, and no build step required.
 ## Project Structure
 
 ```text
-UpacharGO/
-├── index.html     # Home page (hero search, quick filters, stats, featured 24h preview)
-├── directory.html # Find Pharmacy page (search, filters, sorting, URLSearchParams, favourites)
-├── insights.html  # Pharmacy Insights page (summary stats & interactive native bar chart)
-├── add.html       # Add Pharmacy page (validated form with localStorage persistence)
-├── about.html     # About page (community problem, project objectives & UN SDG 3)
-├── style.css      # Light-default & dark theme tokens, components, and responsive rules
-├── script.js      # Shared modular ES6+ application logic across all pages
-├── data.json      # Structured demonstration pharmacy dataset (18 records)
-├── sources.md     # References, demonstration data notice, and verification template
-├── NETWORK.md     # Client-side network, fetch(), URLSearchParams, and storage docs
-├── AI_LOG.md      # Transparent academic AI assistance log
-└── README.md      # Project overview and deployment guide
+UpacharGo/
+├── index.html          # Home page (hero search, quick filters, stats, featured preview)
+├── directory.html      # Find Pharmacy page (search, filters, sorting, URLSearchParams, favourites, edit)
+├── insights.html       # Pharmacy Insights page (summary stats & interactive native bar chart)
+├── add.html            # Add / Update Pharmacy page (validated form with localStorage persistence)
+├── about.html          # About page (community problem, project objectives & UN SDG 3)
+├── style.css           # Light-default & dark theme tokens, components, and responsive rules
+├── script.js           # Shared modular ES6+ application logic across all pages
+├── data.json           # Local pharmacy dataset (15 records in Lalitpur & Kathmandu)
+├── images/             # Site favicon (favicon.svg) and pharmacy photos (images/pharmacies/)
+├── screenshots/        # Live GitHub Pages Network & DNS verification screenshots
+├── data-collection/    # Field questionnaire, field-log.csv, and filled-form-F01.md
+├── sources.md          # Verification log, references, and data transparency documentation
+├── HOW_IT_WORKS.md     # Step-by-step architecture and implementation guide
+├── NETWORK.md          # Client-side network, fetch(), URLSearchParams, and live evidence
+├── AI_LOG.md           # Transparent academic AI assistance log
+└── README.md           # Project overview and deployment guide
 ```
 
 ---
@@ -69,20 +73,11 @@ Then visit `http://localhost:8000` in your browser.
 
 ---
 
-## Deploying to GitHub Pages
+## Live Deployment (GitHub Pages)
 
-1. Push all files in this directory to a GitHub repository (e.g. `main` branch).
-2. Go to **Repository Settings &rarr; Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
-4. Your site will be live at `https://<your-username>.github.io/<repo-name>/` with zero build configuration.
+- **Repository:** https://github.com/shahisaniya7-cloud/upachar-go
+- **Live URL:** `https://shahisaniya7-cloud.github.io/upachar-go/` *(enable GitHub Pages under Repository Settings → Pages → Deploy from branch `main` / `(root)`)*
 
----
+## Data Verification & Field Evidence
 
-## Replacing Demonstration Data Before Submission
-
-The initial 18 entries in `data.json` are clearly labelled demonstration records (`(Demo)` with fictional `555` phone numbers). Before final academic submission:
-
-1. Collect verified local pharmacy details (name, location, city, category, opening hours, duration, Saturday status, contact number, and services).
-2. Replace the objects inside `"pharmacies"` in `data.json` and set `"isDemoData": false` in `"metadata"`.
-3. Remove or update the demonstration notice banner in `index.html`.
-4. Document your verification method and dates in `sources.md`.
+The dataset in [`data.json`](./data.json) contains **15 local pharmacies** (`ph-01`–`ph-15`) across Lalitpur and Kathmandu with signboard photos in [`images/pharmacies/`](./images/pharmacies/). Complete the verification dates, consent records, and field notes in [`sources.md`](./sources.md) and [`data-collection/`](./data-collection/) before final submission.

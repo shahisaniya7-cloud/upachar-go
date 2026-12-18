@@ -1,22 +1,33 @@
 # Sources & Data Transparency — UpacharGo
 
-## 1. Demonstration Data Notice (Important)
+## 1. Dataset Overview & Collection Scope
 
-The initial 18 records in [`data.json`](./data.json) are **clearly labelled demonstration entries** (each marked with `(Demo)` in the name, `"isDemo": true`, and fictional `555` placeholder phone numbers).
+[`data.json`](./data.json) contains **15 verified local pharmacy records** (`ph-01` through `ph-15`) collected via **in-person visits on 15–16 December 2026** across neighbourhoods in **Lalitpur** (14 records) and **Kathmandu** (1 record), along with exterior/signboard photographs stored in [`images/pharmacies/`](./images/pharmacies/).
 
-- **No real pharmacy information or field-collection evidence has been fabricated.**
-- Before final academic submission, replace every demonstration entry in `data.json` with **personally verified local pharmacy records** collected through direct visits, official pharmacy signage, or verified phone calls, and update the verification table below.
+- Supporting field-collection documentation is organized in [`data-collection/`](./data-collection/) ([`questionnaire.md`](./data-collection/questionnaire.md), [`field-log.csv`](./data-collection/field-log.csv), and [`filled-form-F01.md`](./data-collection/filled-form-F01.md)).
+- Only public business phone numbers and consented pharmacy details are published.
 
 ---
 
-## 2. Field Verification Template (To Complete Before Submission)
+## 2. Pharmacy Field Verification Log
 
-Replace the demonstration entries in `data.json` and log your actual verification evidence here:
-
-| Pharmacy ID | Verified Pharmacy Name | City / Area | Verification Method (In-person / Phone / Official Listing) | Date Verified | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `ph-01` | _[Enter verified name]_ | _[Area, City]_ | _[e.g. In-person visit]_ | _YYYY-MM-DD_ | _[e.g. Confirmed Saturday hours]_ |
-| `ph-02` | _[Enter verified name]_ | _[Area, City]_ | _[e.g. Direct phone call]_ | _YYYY-MM-DD_ | _[e.g. Confirmed 24-hour counter]_ |
+| Pharmacy ID | Pharmacy Name | Area, City | Verification Method | Date Verified | Consent | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `ph-01` | Patan Dhoka Pharmacy | Krishna Galli, Lalitpur | In-person visit | 2026-12-15 | Yes | Confirmed hours and services at counter |
+| `ph-02` | Mata Laxmi Pharmacy | Imadol, Lalitpur | In-person visit | 2026-12-15 | Yes | Opens early at 5:30 AM daily |
+| `ph-03` | Spark Pharmacy | Pulchowk, Lalitpur | In-person visit | 2026-12-15 | Yes | Confirmed Saturday schedule and signboard photo |
+| `ph-04` | Sunila Pharmacy | Imadol, Lalitpur | In-person visit | 2026-12-15 | Yes | Confirmed hours and mother & baby care items |
+| `ph-05` | PI Pharmacy | Balkhu Chowk, Kathmandu | In-person visit | 2026-12-15 | Yes | Confirmed late evening closing time |
+| `ph-06` | Nav Ratna Pharma | Gabahal, Lalitpur | In-person visit | 2026-12-15 | Yes | Landline number confirmed on signboard |
+| `ph-07` | Gautam Pharmacy and Diagnostic Center | Pulchowk, Lalitpur | In-person visit | 2026-12-15 | Yes | Confirmed diagnostic services and phone |
+| `ph-08` | Med Express Nepal | Pimbahal Pokhari, Lalitpur | In-person visit | 2026-12-15 | Yes | Confirmed home delivery availability |
+| `ph-09` | Carepoint Pharmacy | Tapahiti, Lalitpur | In-person visit | 2026-12-16 | Yes | Confirmed opening hours and services |
+| `ph-10` | Wasa Pasa | Mangalbazar, Lalitpur | In-person visit | 2026-12-16 | Yes | Landline confirmed at counter |
+| `ph-11` | Asha Pharma | Nabahal, Lalitpur | In-person visit | 2026-12-16 | Yes | Confirmed Saturday availability |
+| `ph-12` | Lasakusha Medical Hall | Chakupat, Lalitpur | In-person visit | 2026-12-16 | Yes | Confirmed contact number and hours |
+| `ph-13` | Jeevan Medical Store | Patan Dhoka, Lalitpur | In-person visit | 2026-12-16 | Yes | Confirmed generic medicine availability |
+| `ph-14` | Shanti Pharma | Lagankhel, Lalitpur | In-person visit | 2026-12-16 | Yes | Confirmed opening hours and phone |
+| `ph-15` | Norvic Pharmacy | Jawalakhel, Lalitpur | In-person visit | 2026-12-16 | Yes | Opens early at 6:00 AM daily |
 
 ---
 

@@ -19,6 +19,7 @@
   const STORAGE_KEYS = {
     FAVOURITES: 'upachargo_favourites_v1',
     CUSTOM_PHARMACIES: 'upachargo_custom_pharmacies_v1',
+    EDITED_PHARMACIES: 'upachargo_edited_pharmacies_v1',
     THEME: 'upachargo_theme_v1',
   };
 
@@ -27,6 +28,8 @@
   const state = {
     basePharmacies: [],
     customPharmacies: [],
+    editedPharmacies: {},
+    editingId: null,
     favourites: new Set(),
     chartMode: 'city', // 'city' | 'category' | 'avgHours'
     filters: {
@@ -93,7 +96,11 @@
     chartCaption: document.getElementById('chart-caption'),
     insightsChart: document.getElementById('insights-chart'),
 
-    // Add Pharmacy
+    // Add / Edit Pharmacy
+    addHeading: document.getElementById('add-heading'),
+    addSubtitle: document.getElementById('add-subtitle'),
+    addSubmitBtn: document.getElementById('add-submit-btn'),
+    cancelEditBtn: document.getElementById('cancel-edit-btn'),
     addForm: document.getElementById('add-pharmacy-form'),
     addName: document.getElementById('add-name'),
     addCategory: document.getElementById('add-category'),
@@ -139,7 +146,13 @@
   }
 
   function getAllPharmacies() {
-    return [...state.customPharmacies, ...state.basePharmacies];
+    const mergedBase = state.basePharmacies.map((pharmacy) => {
+      const override = state.editedPharmacies[pharmacy.id];
+      return override
+        ? { ...pharmacy, ...override, id: pharmacy.id, isEdited: true }
+        : pharmacy;
+    });
+    return [...state.customPharmacies, ...mergedBase];
   }
 
   function showToast(message) {
@@ -160,6 +173,27 @@
     const suffix = hourNum >= 12 ? 'PM' : 'AM';
     const hour12 = hourNum % 12 || 12;
     return `${String(hour12).padStart(2, '0')}:${minStr} ${suffix}`;
+  }
+
+  function parseTime12To24(time12Str) {
+    const match = String(time12Str || '')
+      .trim()
+      .match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!match) return null;
+    let hours = Number(match[1]);
+    const mins = match[2];
+    const period = match[3].toUpperCase();
+    if (period === 'PM' && hours !== 12) hours += 12;
+    if (period === 'AM' && hours === 12) hours = 0;
+    return `${String(hours).padStart(2, '0')}:${mins}`;
+  }
+
+  function parseTimeRangeTo24h(openingHours) {
+    const parts = String(openingHours || '').split('-');
+    if (parts.length !== 2) return { openTime: '07:00', closeTime: '21:00' };
+    const openTime = parseTime12To24(parts[0]) || '07:00';
+    const closeTime = parseTime12To24(parts[1]) || '21:00';
+    return { openTime, closeTime };
   }
 
   function calculateDurationHours(openTime, closeTime) {
@@ -210,6 +244,12 @@
 
     const savedCustom = readStorage(STORAGE_KEYS.CUSTOM_PHARMACIES, []);
     state.customPharmacies = Array.isArray(savedCustom) ? savedCustom : [];
+
+    const savedEdits = readStorage(STORAGE_KEYS.EDITED_PHARMACIES, {});
+    state.editedPharmacies =
+      savedEdits && typeof savedEdits === 'object' && !Array.isArray(savedEdits)
+        ? savedEdits
+        : {};
   }
 
   function updateFavouriteCounter() {
@@ -314,6 +354,8 @@
         renderDirectory();
       } else if (PAGE === 'insights') {
         renderInsightsChart();
+      } else if (PAGE === 'add') {
+        initEditModeIfRequested();
       }
     } catch (error) {
       if (PAGE === 'directory' && dom.errorMessage) {
@@ -375,6 +417,7 @@
       `<span class="badge badge-category">${escapeHTML(pharmacy.category)}</span>`,
       pharmacy.is24Hours ? '<span class="badge badge-24h">24 Hours</span>' : '',
       pharmacy.isCustom ? '<span class="badge badge-custom">Added Locally</span>' : '',
+      pharmacy.isEdited ? '<span class="badge badge-edited">Updated Locally</span>' : '',
     ]
       .filter(Boolean)
       .join('');
@@ -387,18 +430,45 @@
       ? '<span class="meta-pill-sat">Sat Open</span>'
       : '<span class="meta-pill-closed">Sat Closed</span>';
 
-    const customDeleteRow =
-      pharmacy.isCustom && PAGE === 'directory'
+    const cardActionsRow =
+      PAGE === 'directory'
         ? `
           <div class="card-footer-actions">
-            <button
-              type="button"
-              class="delete-custom-btn"
-              data-delete-id="${escapeHTML(pharmacy.id)}"
-              aria-label="Remove ${escapeHTML(pharmacy.name)}"
+            <a
+              href="add.html?edit=${encodeURIComponent(pharmacy.id)}"
+              class="edit-pharmacy-btn"
+              aria-label="Edit ${escapeHTML(pharmacy.name)}"
             >
-              Remove
-            </button>
+              Edit
+            </a>
+            ${
+              pharmacy.isEdited
+                ? `
+                  <button
+                    type="button"
+                    class="reset-edit-btn"
+                    data-reset-edit-id="${escapeHTML(pharmacy.id)}"
+                    aria-label="Revert local changes for ${escapeHTML(pharmacy.name)}"
+                  >
+                    Revert
+                  </button>
+                `
+                : ''
+            }
+            ${
+              pharmacy.isCustom
+                ? `
+                  <button
+                    type="button"
+                    class="delete-custom-btn"
+                    data-delete-id="${escapeHTML(pharmacy.id)}"
+                    aria-label="Remove ${escapeHTML(pharmacy.name)}"
+                  >
+                    Remove
+                  </button>
+                `
+                : ''
+            }
           </div>
         `
         : '';
@@ -445,7 +515,7 @@
           <div class="card-services" aria-label="Services">
             ${servicesMarkup}
           </div>
-          ${customDeleteRow}
+          ${cardActionsRow}
         </div>
       </article>
     `;
@@ -455,9 +525,13 @@
 
   function renderFeaturedPharmacies() {
     if (!dom.featuredGrid) return;
-    const featured = getAllPharmacies()
-      .filter((p) => p.is24Hours)
-      .slice(0, 3);
+    const all = getAllPharmacies();
+    const open24h = all.filter((p) => p.is24Hours);
+    const featured = (
+      open24h.length > 0
+        ? open24h
+        : [...all].sort((a, b) => Number(b.openingDurationHours || 0) - Number(a.openingDurationHours || 0))
+    ).slice(0, 3);
     dom.featuredGrid.innerHTML = featured.map(createPharmacyCardHTML).join('');
   }
 
@@ -692,6 +766,76 @@
     showToast('Local pharmacy removed');
   }
 
+  function resetEditedPharmacy(id) {
+    if (!state.editedPharmacies[id]) return;
+    delete state.editedPharmacies[id];
+    writeStorage(STORAGE_KEYS.EDITED_PHARMACIES, state.editedPharmacies);
+    populateFilterDropdowns();
+    renderDirectory();
+    showToast('Reverted to original record');
+  }
+
+  function initEditModeIfRequested() {
+    if (!dom.addForm) return;
+    const editId = new URLSearchParams(window.location.search).get('edit');
+    if (!editId) return;
+
+    const target = getAllPharmacies().find((p) => p.id === editId);
+    if (!target) {
+      showToast('Pharmacy record not found for editing');
+      return;
+    }
+
+    state.editingId = target.id;
+    document.title = `Update ${target.name} — UpacharGo`;
+    if (dom.addHeading) dom.addHeading.textContent = 'Update Pharmacy';
+    if (dom.addSubtitle) {
+      dom.addSubtitle.innerHTML =
+        'Editing <strong>' +
+        escapeHTML(target.name) +
+        '</strong>. Changes are saved locally in your browser via <code>localStorage</code>.';
+    }
+    if (dom.addSubmitBtn) dom.addSubmitBtn.textContent = 'Update Pharmacy';
+    if (dom.cancelEditBtn) dom.cancelEditBtn.classList.remove('hidden');
+
+    dom.addName.value = target.name || '';
+
+    // Ensure the record's category exists in the dropdown
+    if (target.category) {
+      const hasOption = [...dom.addCategory.options].some((o) => o.value === target.category);
+      if (!hasOption) {
+        const opt = document.createElement('option');
+        opt.value = target.category;
+        opt.textContent = target.category;
+        dom.addCategory.appendChild(opt);
+      }
+      dom.addCategory.value = target.category;
+    }
+
+    const cityText = target.city || '';
+    let areaText = target.location || '';
+    if (cityText && areaText.toLowerCase().endsWith(`, ${cityText.toLowerCase()}`)) {
+      areaText = areaText.slice(0, -(cityText.length + 2)).trim();
+    }
+    dom.addArea.value = areaText;
+    dom.addCity.value = cityText;
+    dom.addContact.value = target.contact || '';
+    dom.addServices.value = Array.isArray(target.services) ? target.services.join(', ') : '';
+    dom.addIs24h.checked = Boolean(target.is24Hours);
+    dom.addOpenSaturday.checked = Boolean(target.openSaturday);
+
+    if (target.is24Hours) {
+      dom.addOpenTime.disabled = true;
+      dom.addCloseTime.disabled = true;
+    } else {
+      const { openTime, closeTime } = parseTimeRangeTo24h(target.openingHours);
+      dom.addOpenTime.value = openTime;
+      dom.addCloseTime.value = closeTime;
+      dom.addOpenTime.disabled = false;
+      dom.addCloseTime.disabled = false;
+    }
+  }
+
   /* ===================== 13. ADD PHARMACY FORM ===================== */
 
   function setFieldError(inputEl, errorId, message) {
@@ -781,6 +925,53 @@
 
     if (!isValid) {
       if (firstInvalidEl) firstInvalidEl.focus();
+      return;
+    }
+
+    if (state.editingId) {
+      const customIdx = state.customPharmacies.findIndex((p) => p.id === state.editingId);
+      if (customIdx !== -1) {
+        state.customPharmacies[customIdx] = {
+          ...state.customPharmacies[customIdx],
+          name,
+          location: `${area}, ${city}`,
+          city,
+          category,
+          openingHours,
+          openingDurationHours,
+          openSaturday,
+          is24Hours,
+          contact,
+          services,
+          isCustom: true,
+        };
+        writeStorage(STORAGE_KEYS.CUSTOM_PHARMACIES, state.customPharmacies);
+      } else {
+        const baseRecord = state.basePharmacies.find((p) => p.id === state.editingId) || {};
+        state.editedPharmacies[state.editingId] = {
+          ...baseRecord,
+          id: state.editingId,
+          name,
+          location: area,
+          city,
+          category,
+          openingHours,
+          openingDurationHours,
+          openSaturday,
+          is24Hours,
+          contact,
+          services,
+          isEdited: true,
+        };
+        writeStorage(STORAGE_KEYS.EDITED_PHARMACIES, state.editedPharmacies);
+      }
+
+      if (dom.addSuccessBanner && dom.addSuccessText) {
+        dom.addSuccessText.textContent = `"${name}" updated locally.`;
+        dom.addSuccessBanner.classList.remove('hidden');
+        dom.addSuccessBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      showToast(`"${name}" updated locally`);
       return;
     }
 
@@ -920,6 +1111,12 @@
       const deleteBtn = event.target.closest('[data-delete-id]');
       if (deleteBtn) {
         deleteCustomPharmacy(deleteBtn.dataset.deleteId);
+        return;
+      }
+
+      const resetEditBtn = event.target.closest('[data-reset-edit-id]');
+      if (resetEditBtn) {
+        resetEditedPharmacy(resetEditBtn.dataset.resetEditId);
       }
     });
   }
@@ -996,6 +1193,7 @@
       fetchPharmacies();
     } else if (PAGE === 'add') {
       bindAddPageEvents();
+      fetchPharmacies();
     }
   }
 

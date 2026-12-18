@@ -1,0 +1,6 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# Reference repository (keep out of UpacharGo submission)
+sdg-local-impact-main/
