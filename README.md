@@ -1,5 +1,10 @@
 # UpacharGo — Local Pharmacy Discovery Platform for Nepal
 
+## Live Deployment
+
+- **Live URL:** [https://shahisaniya7-cloud.github.io/upachar-go/](https://shahisaniya7-cloud.github.io/upachar-go/)
+- **Repository:** https://github.com/shahisaniya7-cloud/upachar-go
+
 **Tagline:** *Healthcare, closer to you.*  
 **SDG Alignment:** UN SDG 3 — Good Health and Well-being (Target 3.8: Access to essential medicines)
 
@@ -72,11 +77,6 @@ python3 -m http.server 8000
 Then visit `http://localhost:8000` in your browser.
 
 ---
-
-## Live Deployment (GitHub Pages)
-
-- **Repository:** https://github.com/shahisaniya7-cloud/upachar-go
-- **Live URL:** `https://shahisaniya7-cloud.github.io/upachar-go/` *(enable GitHub Pages under Repository Settings → Pages → Deploy from branch `main` / `(root)`)*
 
 ## Data Verification & Field Evidence
 
