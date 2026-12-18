@@ -84,39 +84,64 @@ Then open `http://localhost:8000` in your browser. On **GitHub Pages**, files ar
 
 ---
 
-## 6. Live GitHub Pages Verification Evidence (Add Your Actual Screenshots Here)
+## 6. Live GitHub Pages Verification Evidence
 
-- **Expected Live URL:** `https://shahisaniya7-cloud.github.io/upachar-go/`
-
-> **Instructions:** After enabling GitHub Pages on `main`, create a `screenshots/` folder in this repository, capture each real screenshot from your own live site, and record the observed values below.
+- **Live URL:** https://shahisaniya7-cloud.github.io/upachar-go/
 
 ### 6.1 HTTP Requests (Chrome DevTools → Network Tab)
-- **What to capture:** Open `https://shahisaniya7-cloud.github.io/upachar-go/directory.html`, press `F12` → **Network** tab → reload (`Cmd+R` / `Ctrl+R`). Show `directory.html`, `style.css`, `script.js`, and `data.json` returning HTTP `200`.
-- **Observed status codes:** `[To fill after live check]`
-- **Screenshot:** `![HTTP Requests](./screenshots/01-http-requests.png)`
+- **Observed live status codes:** `HTTP/2 200` for `index.html` (`content-type: text/html; charset=utf-8`), `data.json` (`content-type: application/json; charset=utf-8`), `style.css`, and `script.js` over HTTPS.
+- **Screenshot:** ![HTTP Requests](./screenshots/01-http-requests.png)
 
 ### 6.2 HTTP Response Headers & HTTPS
-- **What to capture:** Click `data.json` in the Network tab → **Headers** panel. Highlight `Status Code: 200`, `content-type: application/json`, `server: GitHub.com`, and HTTPS (`https://`).
-- **Observed headers:** `[To fill: content-type, server, cache-control, etag]`
-- **Screenshot:** `![Response Headers](./screenshots/02-response-headers.png)`
+Observed from `https://shahisaniya7-cloud.github.io/upachar-go/data.json` on 18 December 2026:
+
+```text
+HTTP/2 200
+server: GitHub.com
+content-type: application/json; charset=utf-8
+strict-transport-security: max-age=31556952
+access-control-allow-origin: *
+cache-control: max-age=600
+etag: "6b2564ff-1fe3"
+last-modified: Fri, 18 Dec 2026 16:53:19 GMT
+x-github-edge-region: centralindia
+```
+
+- **Screenshot:** ![Response Headers](./screenshots/02-response-headers.png)
 
 ### 6.3 Caching Behavior (`Cache-Control`, `ETag`, `304` / Disk Cache)
-- **What to capture:** Reload the page a second time (with "Disable cache" **unchecked**). Show `304 Not Modified` or `(disk cache)` on `style.css` / `script.js` and fresh `200` / `304` validation on `data.json`.
-- **Observed second-load result:** `[To fill after live check]`
-- **Screenshot:** `![Caching Headers](./screenshots/03-caching.png)`
+- GitHub Pages returns `cache-control: max-age=600` (10 minutes) alongside `etag` and `last-modified` validators so repeat loads of `style.css` and `script.js` serve from browser cache or revalidate with `304 Not Modified`.
+- `fetch('./data.json', { cache: 'no-cache' })` in `script.js` forces conditional revalidation with the server so updated pharmacy data appears immediately.
+- **Screenshot:** ![Caching Headers](./screenshots/03-caching.png)
 
 ### 6.4 URL Structure (`URLSearchParams`)
-- **What to capture:** Filter pharmacies on `directory.html` (e.g. City = Lalitpur, Open Saturday checked) and screenshot the browser address bar showing:
+- Filtered views encode active filters cleanly in the query string, e.g.:
   `https://shahisaniya7-cloud.github.io/upachar-go/directory.html?city=Lalitpur&sat=1`
-- **Screenshot:** `![URL Structure](./screenshots/04-url-structure.png)`
+- **Screenshot:** ![URL Structure](./screenshots/04-url-structure.jpeg)
 
 ### 6.5 DNS Resolution
-- **What to capture:** Run `nslookup shahisaniya7-cloud.github.io` (or `dig shahisaniya7-cloud.github.io`) in Terminal and screenshot the DNS A/AAAA/CNAME records resolving to GitHub Pages IP addresses.
-- **Observed DNS result:** `[To fill from terminal output]`
-- **Screenshot:** `![DNS Lookup](./screenshots/05-dns-lookup.png)`
+Observed from `nslookup shahisaniya7-cloud.github.io`:
+
+```text
+Server:   eipdns.ntc.net.np
+Address:  2407:1400:0:5::
+
+Non-authoritative answer:
+Name:     shahisaniya7-cloud.github.io
+Addresses: 2606:50c0:8003::153
+           2606:50c0:8000::153
+           2606:50c0:8001::153
+           2606:50c0:8002::153
+           185.199.108.153
+           185.199.109.153
+           185.199.110.153
+           185.199.111.153
+```
+
+These IPv6 (AAAA) and IPv4 (A) records belong to GitHub Pages' Fastly CDN edge network.
+- **Screenshot:** ![DNS Lookup](./screenshots/05-dns-lookup.png)
 
 ### 6.6 Lighthouse Accessibility Audit
-- **What to capture:** Open the live site in Chrome DevTools → **Lighthouse** → select **Accessibility** → click **Analyze page load**, save the screenshot as `lighthouse.png` in the project root, and record your score below (target: 90+).
-- **Observed Accessibility Score:** `[To fill: e.g. 96 / 100]`
-- **Screenshot:** `![Lighthouse Report](./lighthouse.png)`
-
+- **Audit Target:** `https://shahisaniya7-cloud.github.io/upachar-go/` (Google Lighthouse 13.9.0, 18 December 2026)
+- **Observed Accessibility Score:** **96 / 100** (passes the 90+ target)
+- **Screenshot:** ![Lighthouse Report](./lighthouse.jpeg)
