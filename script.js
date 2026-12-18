@@ -406,6 +406,11 @@
     return `
       <article class="pharmacy-card">
         <div>
+          ${
+            pharmacy.image
+              ? `<img class="card-photo" src="${escapeHTML(pharmacy.image)}" alt="${escapeHTML(pharmacy.name)}" loading="lazy" decoding="async">`
+              : ''
+          }
           <div class="card-top">
             <div class="card-badges">${badges}</div>
             <button
